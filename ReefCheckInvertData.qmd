@@ -240,3 +240,120 @@ boom <- avgpilot %>%
 boom
 ```
 
+## Pilot 2 
+
+```{r}
+
+setwd("/Users/hannahhayes858/Desktop/RCodes/TMIIvsDMII/Lobster-x-Urchins-TMIIs-vs-DMIIs/Data")
+#read in the updated datasheet
+pilot2 <- read.csv("urchin_counts_pilot2.csv")
+
+head(pilot2)
+```
+### Daily Consumption Rate
+
+```{r}
+#filter our controls 
+
+pilot_filt2 <- pilot2 %>% 
+   filter(Treatment != "HERB")
+
+dailyurch2 <- pilot_filt2 %>% 
+  ggplot(aes(x = Day_numrecord , y = Urchin_consumed , color = Tank)) +
+  geom_point(size = 3) +
+  scale_color_manual(values = c(
+    "Tank1" = "#E41A1C",  # red
+    "Tank2" = "#377EB8",  # blue
+    "Tank3" = "#4DAF4A",  # green
+    "Tank4" = "#984EA3",  # purple
+    "Tank5" = "#FF7F00",  # orange
+    "Tank6" = "#FFFF33",  # yellow
+    "Tank7" = "#A65628",  # brown
+    "Tank8" = "#F781BF"   # pink
+  )) +
+  theme_classic()
+
+dailyurch2
+```
+```{r}
+dailyurch2 <- pilot_filt2 %>%
+  ggplot(aes(x = Day_numrecord,
+             y = Urchin_consumed,
+             color = factor(Tank))) +
+  geom_point(size = 3) +
+  scale_color_manual(values = c(
+    "#E41A1C", "#377EB8", "#4DAF4A", "#984EA3",
+    "#FF7F00", "#FFFF33", "#A65628", "#F781BF"
+  )) +
+  theme_classic()
+
+dailyurch2
+```
+
+```{r}
+ggplot(pilot_filt2,
+       aes(x = Day_numrecord,
+           y = Urchin_consumed,
+           color = interaction(Tank, Trial))) +
+  geom_point(size = 3) +
+  theme_classic()
+```
+
+## Mean by day 
+```{r}
+library(dplyr)
+library(ggplot2)
+
+daily_mean <- pilot_filt2 %>%
+  group_by(Day_numrecord) %>%
+  summarize(
+    mean_consumption = mean(Urchin_consumed, na.rm = TRUE),
+    sd = sd(Urchin_consumed, na.rm = TRUE),
+    n = n(),
+    se = sd / sqrt(n)
+  )
+```
+
+## Plot it
+
+```{r}
+ggplot(daily_mean, aes(x = Day_numrecord, y = mean_consumption)) +
+  geom_point(size = 3) +
+  geom_line() +
+  geom_errorbar(aes(ymin = mean_consumption - se,
+                    ymax = mean_consumption + se),
+                width = 0.2) +
+  labs(x = "Day",
+       y = "Mean Urchin Consumed") +
+  theme_classic()
+```
+
+#mean by treatment for each day
+```{r}
+daily_mean_treatment <- pilot_filt2 %>%
+  group_by(Day_numrecord, Treatment) %>%
+  summarize(
+    mean_consumption = mean(Urchin_consumed, na.rm = TRUE),
+    sd = sd(Urchin_consumed, na.rm = TRUE),
+    n = n(),
+    se = sd / sqrt(n),
+    .groups = "drop"
+  )
+
+ggplot(daily_mean_treatment,
+       aes(x = Day_numrecord,
+           y = mean_consumption,
+           color = Treatment)) +
+  geom_point(size = 3) +
+  geom_line() +
+  geom_errorbar(aes(ymin = mean_consumption - se,
+                    ymax = mean_consumption + se),
+                width = 0.2) +
+  theme_classic()
+```
+
+
+```{r}
+
+```
+
