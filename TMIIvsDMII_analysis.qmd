@@ -1,0 +1,635 @@
+---
+title: "TMIIvsDMII Analysis"
+author: "Hannah Hayes"
+format: html
+editor: visual
+---
+
+# Load in libraries and packages
+
+```{r}
+#any packages that haven't been installed install
+
+library(tidyverse)
+library(ggplot2)
+library(dplyr)
+#install.packages("car")
+library(car)
+#install.packages("ggpmisc") this is to find and paste in the linear equations
+  library(ggpmisc)
+  library(broom)
+#for the lmer 
+install.packages("parameters")
+library(parameters)
+library(lmerTest)
+# Extracts a clean table containing the p-values
+p_value(model)
+
+```
+
+# Trial 4
+
+This is me Starting Over (10/06/2026)
+
+## Read in data
+
+```{r}
+setwd("~/Desktop/RCodes/TMIIvsDMII/Lobster-x-Urchins-TMIIs-vs-DMIIs") #Set working directory 
+
+#Oct we are starting over with a new df that inlcudes trials 4 and excludes cage control 
+totals <- read.csv("tank_totals.csv")
+head(totals)
+```
+
+## Visualizations
+
+#### Linear Regression
+
+```{r}
+
+linear <- totals |> #opens the df 
+  ggplot(aes(x = Urch_num, #begins plotting the linear regression
+             y = chg_wt_g, 
+             color = Treatment,
+             shape = Site,
+             linetype = Site)) +
+  geom_point() + #this adds the points onto to plot
+  geom_smooth(method = "lm", se = FALSE) + #This smoothes out the line and adds a straight line in 
+  stat_poly_eq(
+    aes(label = paste(after_stat(eq.label), after_stat(p.value.label), sep = "~~~")), #this tells it to add the linear equaiton in 
+    formula = y ~ x,
+    parse = TRUE,
+    size = 3,
+    label.x = "left",                          # left edge of the panel
+    label.y = seq(0.05, 0.40, length.out = 6)  # one height per group, bottom to top
+  ) + 
+  theme_classic()
+
+linear
+```
+
+#### Trial Effect
+
+This is to help visualize how much variation is between the different
+
+```{r}
+trialplot <- ggplot(totals, aes(Urch_num, chg_wt_g, colour = Trial)) + 
+  geom_point(size = 2) + 
+  facet_grid(Site ~ Treatment) + 
+  theme_classic()
+
+trialplot #print the plot
+```
+
+#### Boxplots
+
+This helps envision as a whole of the site and treatment effects, but doesn't show case how this changes with urchin density.
+
+```{r}
+box <- ggplot(totals, aes(Treatment, chg_wt_g, fill = Site)) +
+  geom_boxplot(alpha = 0.4, outlier.shape = NA) +
+  geom_point(position = position_jitterdodge(jitter.width = 0.15), alpha = 0.8) +
+  theme_classic()
+
+box
+```
+
+#### Histogram
+
+This helps break down the distribution of how many urchins we had per treatment
+
+```{r}
+hist <- ggplot(totals, aes(Urch_num, fill = Treatment)) +
+  geom_histogram(binwidth = 2, colour = "white") +
+  facet_wrap(~ Treatment) + theme_classic()
+
+hist
+```
+
+#### Plotting SD
+
+```{r}
+sumdat <- totals |>
+  group_by(Treatment, Site) |>
+  summarise(n = n(),
+            mean = mean(chg_wt_g),
+            sd = sd(chg_wt_g),
+            se = sd / sqrt(n),
+            ci = qt(0.975, n - 1) * se,    # 95% CI half-width
+            .groups = "drop")
+
+ggplot() +
+  geom_point(data = totals, aes(Treatment, chg_wt_g, colour = Site),
+             position = position_jitterdodge(jitter.width = 0.15, dodge.width = 0.5),
+             alpha = 0.4) +
+  geom_pointrange(data = sumdat,
+                  aes(Treatment, mean, ymin = mean - ci, ymax = mean + ci, colour = Site),
+                  position = position_dodge(0.5), linewidth = 0.8) +
+  theme_classic()
+```
+
+### Normality
+
+```{r}
+totals |> group_by(Treatment, Site) |>
+  summarise(n = n(), shapiro_p = shapiro.test(chg_wt_g)$p.value)
+
+ggplot(totals, aes(sample = chg_wt_g)) + stat_qq() + stat_qq_line() + facet_grid(Site ~ Treatment)
+```
+
+## October 1st Meeting
+
+#### Visualzing the Data plotting conifdence intervals, maybe a smooth function \# Is this normally distrubted or have equal variance #comparing the residuals a QQ plot
+
+```{r}
+
+
+```
+
+## October 8th meeting
+
+add error bars/confidence intervals to the linear regression
+
+run qq plot not summarized, if normal then we would run a linear mixed model anmd not normal we need to figure what the distribution is
+
+How do you code for an ANCOVA if our data is not behaving noramlly?
+
+Maybe a gamma distribution (Probably) maybe log normal?
+
+##### Lmer
+
+```{r}
+model<-lmer(chg_wt_g ~ Urch_num + Treatment * Site + (1|Trial) + (1|Tank), data = totals);summary(model)
+hist(resid(model),breaks=20)
+
+#10/09
+model3 <-lmer(chg_wt_g ~ Urch_num * Site * Treatment + (1|Trial) + (1|Tank), data = totals);summary(model)
+hist(resid(model3),breaks=20)
+anova(model3)
+```
+
+#### coding with Pete
+
+```{r}
+model3 <-lmer(chg_wt_g ~ Urch_num + Site + Treatment + Urch_num * Site + Urch_num * Treatment + Urch_num * Site * Treatment + (1|Trial) + (1|Tank), data = totals);summary(model)
+
+totals |> str("Urch_num")
+
+#save totals as a csv 
+write.csv(totals, "HHxPR.csv", row.names = FALSE)
+
+
+```
+
+- flip it to kep comsunption so it's positive, theyre typically log noraml distrubtuons
+
+- looks pretty normal would nt opposed ot usung them as they are
+
+- porblem is we still have negative numbers, but you could add a number to make the minimum almost zero but it's postive so doesnt mess up distrubtions
+
+  - then we could do a generalized linear mixed model and could use a log normal distrubtion difference beteeen between linear and gernlized model, generalized mdel you can set the distribution
+
+- but im losing things after it was logged
+
+- lm is just fine
+
+- need to get site\* urchubnumebr in the modek neeed that pvalue
+
+- need to run a posthocs and Tukey test
+
+- yay the ANOVA has everything we want
+
+- big gun is the site by urchin nymber, & both slopes are different from eachother and their slopes are seperately different from zero
+
+- 3 wat nit significant ,
+
+#### ANCOVA 1
+
+```{r}
+# 1. Fit the ANCOVA model (covariate + group)
+ancova_model <- aov(chg_wt_g ~ Urch_num + Treatment * Site + (1|Trial) + (1|Tank), data = totals)
+
+# 2. View the ANCOVA table
+summary(ancova_model)
+ #10/09 
+anova(model2) # run this from the model lmer we ran 
+anova(model3)
+```
+
+### QQ plot
+
+```{r}
+totals |> 
+  summarise(n = n(), shapiro_p = shapiro.test(chg_wt_g)$p.value)
+
+ggplot(totals, aes(sample = chg_wt_g)) + stat_qq() + stat_qq_line() + facet_grid(Site ~ Treatment)
+```
+
+# Trial 5
+
+## Read in data
+
+```{r}
+#Oct we are starting over with a new df that inlcudes trials 4 and excludes cage control 
+fivetrials <- read.csv("updatedtrial5_kelp.csv")
+head(fivetrials)
+
+#sum up the chg weight columns 
+sum_fivetrials <- fivetrials %>%
+  group_by(Trial, Tank, Treatment, Site) %>%
+  summarise(
+    sum_kelp = sum(chg_wt_g),
+    total_kelp = n(), # n() counts the number of rows per group
+    .groups = "drop"
+  ) 
+
+# Drop Trial 5 tank 2 because the there was an accidental placement of kf and barren urchins into one tank & filter out the cage controls 
+# 2. Filter out rows matching an exact value (Using NOT equal "!=")
+five_filt <- sum_fivetrials %>% 
+  slice(-74)
+```
+
+## Linear
+
+```{r}
+
+linear2 <- five_filt |> #opens the df 
+  ggplot(aes(x = Urch_num, #begins plotting the linear regression
+             y = chg_wt_g, 
+             color = Treatment,
+             shape = Site,
+             linetype = Site)) +
+  geom_point() + #this adds the points onto to plot
+  geom_smooth(method = "lm", se = FALSE) + #This smoothes out the line and adds a straight line in 
+  stat_poly_eq(
+    aes(label = paste(after_stat(eq.label), after_stat(p.value.label), sep = "~~~")), #this tells it to add the linear equaiton in 
+    formula = y ~ x,
+    parse = TRUE,
+    size = 3,
+    label.x = "left",                          # left edge of the panel
+    label.y = seq(0.05, 0.40, length.out = 6)  # one height per group, bottom to top
+  ) + 
+  theme_classic()
+
+linear2
+```
+
+# Claude Code
+
+### Aggregate total weight change of kelp
+
+#### The summary_kelp now works use that chunk
+
+```{r}
+#need to use group by to get the total change in kelp weight for each tank per trial 
+
+summary_kelp <- kelp %>%
+  group_by(Trial, Tank, Treatment, Site) %>%
+  summarise(
+    sum_kelp = sum(chg_wt_g),
+    total_kelp = n(), # n() counts the number of rows per group
+    .groups = "drop"
+  ) 
+
+print(summary_kelp)
+
+library(dplyr)
+
+# Replace 'df' with your actual data frame name
+df_combined <- kelp %>%
+  group_by(Trial, Tank) %>% 
+  summarise(
+    total_value = sum(chg_wt_g, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+print(df_combined )
+```
+
+## Modeling
+
+This is from Iris Flores, need to change to fit for the TMII vs DMII dataset
+
+```{r}
+model<-lmer(chg_wt_g ~ Treatment * Site * Urch_num + (1|Trial) + (1|Tank), data = totals);summary(model)
+hist(resid(model),breaks=20)
+
+B <- ggplot(tank, aes(x = Urch_num, y = chg,
+                      group = as.factor(Treatment),
+                      color = as.factor(Treatment),
+                      fill = as.factor(Site))) +
+  geom_point(alpha = 0.25) +
+  stat_smooth(method = "lm", formula = y ~ x, se = TRUE) 
+
+
+
+
+
+#+
+  #scale_color_brewer(name = "Treatment", labels = c("1", "2", "3", "4"), palette = "Dark2") +
+#  scale_fill_brewer(name = "Trial", labels = c("1", "2", "3", "4"), palette = "Dark2") #+
+  #ylab(bquote('Mass corrected grazing rate (g kelp wet wt'~hr^-1*')')) +
+  #xlab("PC1") #+
+  #facet_wrap(. ~ Site) +
+  #labs(title = "LMER Model with sensor data")
+
+
+
+#B <- ggplot(tank, aes(x=Urch_num, y=chg, group = as.factor(Treatment), color = as.factor(Treatment), fill = as.factor(Treatment))) +
+#  geom_point(alpha = 0.25) +
+#  stat_smooth(method = “lm” , formula = y~x, se = TRUE) +
+#  scale_color_brewer(name = “Trial”, labels = c(“1”,“2",“3”,“4"), palette = #“Dark2”) +
+#  scale_fill_brewer(name = “Trial”, labels = c(“1”,“2",“3”,“4"), palette = “Dark2”) +
+#  ylab(bquote(‘Mass corrected grazing rate (g kelp wet wt’~hr^-1*‘)’))+
+#  xlab(“PC1")+ facet_wrap(.~Habitat)+labs(title = “LMER Model with sensor data”)
+
+B
+ggsave(filename=‘Linear_model_SENSOR.png’, width = 8,height = 6,units=“in”,dpi = 300) #saves plot last plot in directory as png
+
+
+
+TEST1<-glmer(chg ~ Urch_num + Treatment + Site + (1|Tank)+ (1|Trial), family=Gamma(link=“log”),data = tank[tank$chg>0,],glmerControl(optimizer = “bobyqa”, optCtrl = list(maxfun = 5000)));summary(TEST1)
+```
+
+# 
+
+## Preliminary Analysis
+
+Cull: Barren vs KF -- kelp weight change analysis
+
+```{r}
+# ============================================================
+# Cull: Barren vs KF -- kelp weight change analysis
+# ============================================================
+# Only base R packages are used (dplyr not required).
+# Set your working directory / file path below before running.
+setwd("~/Desktop/RCodes/TMIIvsDMII/Lobster-x-Urchins-TMIIs-vs-DMIIs/Data") #Set working directory 
+
+df <- read.csv("Kelp_weights2.csv", stringsAsFactors = FALSE)
+
+```
+
+```{r}
+# ------------------------------------------------------------
+# 1. Aggregate to one row per tank: total kelp weight change
+#    (sum of the 8 pieces) and the recorded urchin number
+# ------------------------------------------------------------
+# aggregate() applies one FUN to a column, and we need sum() for chg
+# but "first value" for Urch_num, so this is done in two calls and merged:
+chg_sum <- aggregate(chg_wt_g ~ Trial + Tank + Treatment + Site, data = df, FUN = sum)
+urch_first <- aggregate(Urch_num ~ Trial + Tank + Treatment + Site, data = df, FUN = function(x) x[1])
+tank <- merge(chg_sum, urch_first, by = c("Trial", "Tank", "Treatment", "Site"))
+names(tank)[names(tank) == "chg_wt_g"] <- "chg"
+names(tank)[names(tank) == "Urch_num"] <- "urch"
+
+
+```
+
+```{r}
+# ------------------------------------------------------------
+# 2. Subset to Cull tanks only
+# ------------------------------------------------------------
+cull <- subset(tank, Treatment == "Cull")
+cull$Site <- factor(cull$Site, levels = c("KF", "Barren"))  # KF = reference level
+
+barren <- subset(cull, Site == "Barren")
+kf     <- subset(cull, Site == "KF")
+
+cat("\n--- Descriptives ---\n")
+print(aggregate(chg ~ Site, data = cull,
+                FUN = function(x) c(n = length(x), mean = mean(x), sd = sd(x))))
+
+
+```
+
+```{r}
+# ------------------------------------------------------------
+# 3. Simple Barren vs KF comparison (ignoring urchin number)
+# ------------------------------------------------------------
+cat("\n--- Welch two-sample t-test (Barren vs KF) ---\n")
+print(t.test(barren$chg, kf$chg))  # Welch by default in R
+
+cat("\n--- Mann-Whitney / Wilcoxon rank-sum test ---\n")
+print(wilcox.test(barren$chg, kf$chg))
+
+
+```
+
+```{r}
+# ------------------------------------------------------------
+# 4. ANCOVA: does Site matter after controlling for urchin number?
+# ------------------------------------------------------------
+cat("\n--- ANCOVA: chg ~ urch + Site (no interaction) ---\n")
+m_ancova <- lm(chg ~ urch + Site, data = cull)
+print(summary(m_ancova))
+print(confint(m_ancova))
+cat("Shapiro-Wilk on residuals:\n")
+print(shapiro.test(resid(m_ancova)))
+
+cat("\n--- Does the urchin-number slope differ by Site? (interaction) ---\n")
+m_int <- lm(chg ~ urch * Site, data = cull)
+print(summary(m_int))
+print(anova(m_ancova, m_int))  # F-test comparing the two models
+
+
+```
+
+```{r}
+# ------------------------------------------------------------
+# 5. Separate regression lines within each site
+# ------------------------------------------------------------
+cat("\n--- Barren only: chg ~ urch ---\n")
+m_barren <- lm(chg ~ urch, data = barren)
+print(summary(m_barren))
+print(confint(m_barren))
+
+cat("\n--- KF only: chg ~ urch ---\n")
+m_kf <- lm(chg ~ urch, data = kf)
+print(summary(m_kf))
+print(confint(m_kf))
+
+
+```
+
+```{r}
+# ------------------------------------------------------------
+# 6. Plot: Cull tanks, Barren vs KF, with separate fit lines
+# ------------------------------------------------------------
+plot(cull$urch, cull$chg,
+     col = ifelse(cull$Site == "Barren", "#c0503a", "#2a7f62"),
+     pch = 19, xlab = "Number of urchins in tank",
+     ylab = "Total change in kelp weight per tank (g)",
+     main = "Cull tanks: kelp weight change vs. urchin number")
+abline(m_barren, col = "#c0503a", lwd = 2)
+abline(m_kf, col = "#2a7f62", lwd = 2)
+legend("bottomleft", legend = c("Barren", "KF"),
+       col = c("#c0503a", "#2a7f62"), pch = 19, lwd = 2, bty = "n")
+```
+
+## Anova pt.2
+
+```{r}
+# ============================================================
+# Two-way ANOVA: change in kelp weight ~ Treatment * Site
+# All three treatments (Cull, Lethal, Risk) -- Cage excluded,
+# since Cage only has one tank per site and can't be tested.
+# ============================================================
+# Needs the "car" package for Type II sums of squares (matches
+# the results reported earlier). Install once if you don't have it:
+# install.packages("car")
+
+library(car)
+
+dfs <- read.csv("Kelp_weights3.csv", stringsAsFactors = FALSE)
+df[df == ""] <- NA
+tanks <- aggregate(chg_wt_g ~ Trial + Tank + Treatment + Site + Urch_num, data = dfs, FUN = sum)
+# ------------------------------------------------------------
+# 1. Aggregate to one row per tank: total kelp weight change
+#    (sum of the 8 pieces per tank)
+# ------------------------------------------------------------
+tank <- aggregate(chg_wt_g ~ Trial + Tank + Treatment + Site + Urch_num, data = dfs, FUN = sum)
+names(tank)[names(tank) == "chg_wt_g"] <- "chg"
+
+
+
+
+```
+
+```{r}
+# ------------------------------------------------------------
+# 2. Keep Cull, Lethal, Risk only (drop Cage)
+# ------------------------------------------------------------
+tank3 <- subset(tank, Treatment != "Cage")
+tank3$Treatment <- factor(tank3$Treatment)
+tank3$Site      <- factor(tank3$Site)
+tank3$Trial     <- factor(tank3$Trial)
+
+cat("\n--- Cell sizes ---\n")
+print(table(tank3$Treatment, tank3$Site))
+
+cat("\n--- Cell means / SD ---\n")
+print(aggregate(chg ~ Treatment + Site, data = tank3,
+                FUN = function(x) c(n = length(x), mean = mean(x), sd = sd(x))))
+```
+
+```{r}
+# ------------------------------------------------------------
+# 3. Two-way ANOVA (Type II sums of squares, since the design
+#    is unbalanced across cells)
+# ------------------------------------------------------------
+m <- lm(chg ~ Treatment * Site, data = tank3)
+
+cat("\n--- Type II ANOVA table ---\n")
+print(Anova(m, type = 2))
+```
+
+```{r}
+# ------------------------------------------------------------
+# 4. Assumption checks
+# ------------------------------------------------------------
+cat("\n--- Shapiro-Wilk on residuals (normality) ---\n")
+print(shapiro.test(resid(m)))
+
+cat("\n--- Levene's test (equal variances across the 6 cells) ---\n")
+print(leveneTest(chg ~ Treatment * Site, data = tank3, center = median))
+```
+
+```{r}
+# ------------------------------------------------------------
+# 5. Post hoc: Tukey HSD on the Treatment main effect
+# ------------------------------------------------------------
+m_treat <- aov(chg ~ Treatment, data = tank3)
+cat("\n--- Tukey HSD: Treatment ---\n")
+print(TukeyHSD(m_treat))
+```
+
+```{r}
+# ------------------------------------------------------------
+# 6. Simple effect of Site within each Treatment
+#    (Welch t-tests, Holm-adjusted across the 3 comparisons)
+# ------------------------------------------------------------
+levels_treat <- levels(tank3$Treatment)
+p_raw <- numeric(length(levels_treat))
+diffs <- numeric(length(levels_treat))
+
+for (i in seq_along(levels_treat)) {
+  trt <- levels_treat[i]
+  sub <- subset(tank3, Treatment == trt)
+  a <- subset(sub, Site == "Barren")$chg
+  b <- subset(sub, Site == "KF")$chg
+  tt <- t.test(a, b)  # Welch by default
+  p_raw[i] <- tt$p.value
+  diffs[i] <- mean(a) - mean(b)
+}
+
+p_holm <- p.adjust(p_raw, method = "holm")
+result <- data.frame(Treatment = levels_treat,
+                     diff_Barren_minus_KF = round(diffs, 2),
+                     p_raw = round(p_raw, 4),
+                     p_holm = round(p_holm, 4))
+cat("\n--- Simple effect of Site within each Treatment (Holm-adjusted) ---\n")
+print(result)
+```
+
+```{r}
+# ------------------------------------------------------------
+# 7. Sensitivity check: does adding Trial change anything?
+# ------------------------------------------------------------
+m_trial <- lm(chg ~ Treatment * Site + Trial, data = tank3)
+cat("\n--- Type II ANOVA table, with Trial added ---\n")
+print(Anova(m_trial, type = 2))
+
+
+```
+
+# Linear Regression
+
+```{r}
+##### Filter out the wonky cull #2 KF algae replicate
+dfs2 <- dfs |> 
+  filter(Treatment != "Cage", row_number() != 316
+  ) 
+
+##### Aggregate all of the kelp replicates 
+summary_df <- dfs2 %>%
+  group_by(Trial, Tank, Treatment, Site) %>%
+  summarise(
+    sum_kelp = sum(chg_wt_g),
+    total_kelp = n(), # n() counts the number of rows per group
+    .groups = "drop"
+  ) 
+###### Create the plot
+plot1 <- dfs2 |> 
+  ggplot(aes(x = Urch_num , 
+             y = chg_wt_g , 
+             color = Treatment,
+             shape = Site,
+             linetype = Site)) + #defining our variables
+  geom_point() + #This adds the data into the plot 
+  geom_smooth(method = "lm", se = FALSE) +
+  stat_poly_eq(
+    aes(label = paste(after_stat(eq.label), after_stat(p.value.label), sep = "~~~")),
+    formula = y ~ x,
+    parse = TRUE,
+    size = 3)
+
+plot1
+```
+
+To get a print out of the equations
+
+```{r}
+
+fits <- dfs2 |>
+  group_by(Treatment, Site) |>
+  summarise(
+    model = list(lm(chg_wt_g ~ Urch_num)),
+    .groups = "drop"
+  ) |>
+  mutate(tidy_out = lapply(model, tidy)) |>
+  tidyr::unnest(tidy_out) |>
+  filter(term == "Urch_num") |>
+  select(Treatment, Site, slope = estimate, p_value = p.value)
+
+print(fits)
+```
