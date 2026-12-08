@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Hannah Hayes">
+
+<title>Reef Check Invert Data</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="ReefCheckInvertData_files/libs/clipboard/clipboard.min.js"></script>
+<script src="ReefCheckInvertData_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="ReefCheckInvertData_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="ReefCheckInvertData_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="ReefCheckInvertData_files/libs/quarto-html/popper.min.js"></script>
+<script src="ReefCheckInvertData_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="ReefCheckInvertData_files/libs/quarto-html/anchor.min.js"></script>
+<link href="ReefCheckInvertData_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="ReefCheckInvertData_files/libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="ReefCheckInvertData_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="ReefCheckInvertData_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="ReefCheckInvertData_files/libs/bootstrap/bootstrap-d6a003b94517c951b2d65075d42fb01b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Reef Check Invert Data</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Hannah Hayes </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="the-objective" class="level2">
+<h2 class="anchored" data-anchor-id="the-objective">The Objective</h2>
+<p>The objective of this quarto document is to use the ReefCheck data from Monterey to understand the density of urchins m<sup>2</sup>. So we can use this data to inform the density of urchins we should use in the actual experiment.</p>
+</section>
+<section id="load-packages" class="level2">
+<h2 class="anchored" data-anchor-id="load-packages">Load Packages</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#any packages that haven't been installed install</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.0     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.1     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.1     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="read-in-data" class="level2">
+<h2 class="anchored" data-anchor-id="read-in-data">Read in Data</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>rc <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"Invert_California_raw_2024_ReefCheck.csv"</span>) <span class="co">#read in data and store as rc</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(rc)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>      Site Latitude Longitude Year    Date Depth_ft Transect
+1 120 Reef 33.73792  -118.392 2024 7/19/24     37.5        1
+2 120 Reef 33.73792  -118.392 2024 7/19/24     37.5        1
+3 120 Reef 33.73792  -118.392 2024 7/19/24     37.5        1
+4 120 Reef 33.73792  -118.392 2024 7/19/24     37.5        1
+5 120 Reef 33.73792  -118.392 2024 7/19/24     37.5        1
+6 120 Reef 33.73792  -118.392 2024 7/19/24     37.5        1
+                Classcode Amount Size Distance
+1                Bat Star      4   NA       30
+2           Black Abalone      0   NA       30
+3          Black Sea Hare      0   NA       30
+4  Brown/Golden Gorgonian     61   NA       30
+5 California Sea Cucumber      0   NA       30
+6     California Sea Hare      0   NA       30</code></pre>
+</div>
+</div>
+</section>
+<section id="tidy-data" class="level2">
+<h2 class="anchored" data-anchor-id="tidy-data">Tidy Data</h2>
+<p>We want to select for the information we are interested in. We want to narrow it down to only urchins, past Point Concepcion and before Mendocino, and data from 2024.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>rcurch <span class="ot">&lt;-</span> rc <span class="sc">%&gt;%</span> <span class="co">#storing this as a new data frame and opening up the pipeline</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Date =</span> <span class="fu">mdy</span>(Date)) <span class="sc">%&gt;%</span>  <span class="co">#changing the date format from MM/DD/YY</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Year <span class="sc">==</span> <span class="dv">2024</span>) <span class="sc">%&gt;%</span>  <span class="co">#filtering columns for data from year 2024</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Classcode <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Purple Urchin"</span>, <span class="st">"Red Urchin"</span>)) <span class="sc">%&gt;%</span>  <span class="co">#filter for only red and purple urchins</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">between</span>(Latitude,<span class="fl">34.45</span>,<span class="fl">36.6</span>)) <span class="co">#filter for sites past point concepcion and ending in Monterey</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(rcurch) <span class="co">#check to see if the formatting is correct</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>           Site Latitude Longitude Year       Date Depth_ft Transect
+1 Andrew Molera 36.27845 -121.8809 2024 2024-07-15     42.5        1
+2 Andrew Molera 36.27845 -121.8809 2024 2024-07-15     42.5        1
+3 Andrew Molera 36.27845 -121.8809 2024 2024-07-15     41.5        2
+4 Andrew Molera 36.27845 -121.8809 2024 2024-07-15     41.5        2
+5 Andrew Molera 36.27845 -121.8809 2024 2024-07-15     45.5        3
+6 Andrew Molera 36.27845 -121.8809 2024 2024-07-15     45.5        3
+      Classcode Amount Size Distance
+1 Purple Urchin     51   NA        7
+2    Red Urchin     29   NA       30
+3 Purple Urchin    124   NA        5
+4    Red Urchin     31   NA       30
+5 Purple Urchin    106   NA        5
+6    Red Urchin      3   NA       30</code></pre>
+</div>
+</div>
+</section>
+<section id="visualize-red-vs-purple-urchins" class="level2">
+<h2 class="anchored" data-anchor-id="visualize-red-vs-purple-urchins">Visualize Red vs Purple Urchins</h2>
+<p>Awesome! Now we have a data set that has only purple and red urchins. Now let’s visualize the data to help us understand how abundant red urchins are in this area.</p>
+<section id="scatterplot" class="level3">
+<h3 class="anchored" data-anchor-id="scatterplot">Scatterplot</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>rvp <span class="ot">&lt;-</span> rcurch <span class="sc">%&gt;%</span> <span class="co">#opening data frame and storing plot as rvp </span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Latitude , <span class="at">y =</span> Amount , <span class="at">color =</span> Classcode)) <span class="sc">+</span> <span class="co">#defining our variables</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="co">#This adds the data into the plot </span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>rvp <span class="co">#printing the plot </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ReefCheckInvertData_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>This plot looks okay, but let’s try making this into a histogram and a bar plot</p>
+</section>
+<section id="site-names" class="level3">
+<h3 class="anchored" data-anchor-id="site-names">Site Names</h3>
+<p>Let’s take a look how many different sites in the central California/Monterey Bay area.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">unique</span>(rcurch<span class="sc">$</span>Site)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "Andrew Molera"       "Big Creek"           "Carmel River"       
+ [4] "Club House Reef"     "Copper Roof House"   "Cypress Point"      
+ [7] "Dolan"               "Fullers"             "Lopez"              
+[10] "Malpaso Creek"       "Middle Reef"         "North Monastery"    
+[13] "Pescadero"           "Point Sur"           "Refugio State Beach"
+[16] "South Monastery"     "South Wreck"         "Stillwater Monterey"</code></pre>
+</div>
+</div>
+</section>
+<section id="barplot" class="level3">
+<h3 class="anchored" data-anchor-id="barplot">Barplot</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>rvpbar <span class="ot">&lt;-</span> rcurch <span class="sc">%&gt;%</span> </span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Site, <span class="at">y =</span> Amount, <span class="at">fill =</span> Classcode)) <span class="sc">+</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>           <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>) <span class="sc">+</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">vjust =</span> <span class="dv">1</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>rvpbar</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ReefCheckInvertData_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="boxplots" class="level3">
+<h3 class="anchored" data-anchor-id="boxplots">Boxplots</h3>
+<p>Let’s make a box plot that we would show the spread at each site.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>rvpbox <span class="ot">&lt;-</span> rcurch <span class="sc">%&gt;%</span> </span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Site, <span class="at">y =</span> Amount)) <span class="sc">+</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>           <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">vjust =</span> <span class="dv">1</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>rvpbox</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ReefCheckInvertData_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="purple-urchins" class="level2">
+<h2 class="anchored" data-anchor-id="purple-urchins">Purple Urchins</h2>
+<p>Only looking at pruple urchins not inclusing red urchins</p>
+<section id="only-purple-urchins-dataset" class="level3">
+<h3 class="anchored" data-anchor-id="only-purple-urchins-dataset">Only purple urchins dataset</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>purch <span class="ot">&lt;-</span> rc <span class="sc">%&gt;%</span> <span class="co">#storing this as a new data frame and opening up the pipeline</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Date =</span> <span class="fu">mdy</span>(Date)) <span class="sc">%&gt;%</span>  <span class="co">#changing the date format from MM/DD/YY</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Year <span class="sc">==</span> <span class="dv">2024</span>) <span class="sc">%&gt;%</span>  <span class="co">#filtering columns for data from year 2024</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Classcode <span class="sc">==</span> <span class="st">"Purple Urchin"</span>) <span class="sc">%&gt;%</span>  <span class="co">#filter for only red and purple urchins</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">between</span>(Latitude,<span class="fl">34.45</span>,<span class="fl">36.6</span>)) <span class="co">#filter for sites past point concepcion and ending in Monterey</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(purch) <span class="co">#check to see if the formatting is correct</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>           Site Latitude Longitude Year       Date Depth_ft Transect
+1 Andrew Molera 36.27845 -121.8809 2024 2024-07-15     42.5        1
+2 Andrew Molera 36.27845 -121.8809 2024 2024-07-15     41.5        2
+3 Andrew Molera 36.27845 -121.8809 2024 2024-07-15     45.5        3
+4 Andrew Molera 36.27845 -121.8809 2024 2024-07-15     37.0        4
+5 Andrew Molera 36.27845 -121.8809 2024 2024-07-15     36.0        5
+6 Andrew Molera 36.27845 -121.8809 2024 2024-07-15     36.5        6
+      Classcode Amount Size Distance
+1 Purple Urchin     51   NA        7
+2 Purple Urchin    124   NA        5
+3 Purple Urchin    106   NA        5
+4 Purple Urchin    110   NA        6
+5 Purple Urchin    307   NA        5
+6 Purple Urchin     88   NA        8</code></pre>
+</div>
+</div>
+</section>
+<section id="box-plot-with-the-amount-and-site-names" class="level3">
+<h3 class="anchored" data-anchor-id="box-plot-with-the-amount-and-site-names">Box plot with the amount and site names</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>pbox <span class="ot">&lt;-</span> purch <span class="sc">%&gt;%</span> </span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Site, <span class="at">y =</span> Amount)) <span class="sc">+</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>           <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">vjust =</span> <span class="dv">1</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>pbox</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ReefCheckInvertData_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>#Average per m<sup>2</sup></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>dense <span class="ot">&lt;-</span> purch <span class="sc">%&gt;%</span> </span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Density =</span> Amount<span class="sc">/</span>(Distance<span class="sc">*</span><span class="dv">2</span>))</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>dense</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                   Site Latitude Longitude Year       Date Depth_ft Transect
+1         Andrew Molera 36.27845 -121.8809 2024 2024-07-15    42.50        1
+2         Andrew Molera 36.27845 -121.8809 2024 2024-07-15    41.50        2
+3         Andrew Molera 36.27845 -121.8809 2024 2024-07-15    45.50        3
+4         Andrew Molera 36.27845 -121.8809 2024 2024-07-15    37.00        4
+5         Andrew Molera 36.27845 -121.8809 2024 2024-07-15    36.00        5
+6         Andrew Molera 36.27845 -121.8809 2024 2024-07-15    36.50        6
+7             Big Creek 36.06827 -121.6016 2024 2024-08-15    44.50        1
+8             Big Creek 36.06827 -121.6016 2024 2024-08-15    45.00        2
+9             Big Creek 36.06827 -121.6016 2024 2024-08-15    45.50        3
+10            Big Creek 36.06827 -121.6016 2024 2024-08-15    30.50        4
+11            Big Creek 36.06827 -121.6016 2024 2024-08-15    30.00        5
+12            Big Creek 36.06827 -121.6016 2024 2024-08-15    33.00        6
+13         Carmel River 36.53908 -121.9351 2024 2024-08-03    41.00        1
+14         Carmel River 36.53908 -121.9351 2024 2024-08-03    52.50        2
+15         Carmel River 36.53908 -121.9351 2024 2024-08-03    52.00        3
+16         Carmel River 36.53908 -121.9351 2024 2024-08-03    36.50        4
+17         Carmel River 36.53908 -121.9351 2024 2024-08-03    26.00        5
+18         Carmel River 36.53908 -121.9351 2024 2024-08-03    34.50        6
+19      Club House Reef 36.53827 -121.9318 2024 2024-09-21    41.50        1
+20      Club House Reef 36.53827 -121.9318 2024 2024-09-21    42.00        2
+21      Club House Reef 36.53827 -121.9318 2024 2024-09-21    50.50        3
+22      Club House Reef 36.53827 -121.9318 2024 2024-09-21    26.00        4
+23      Club House Reef 36.53827 -121.9318 2024 2024-09-21    25.50        5
+24      Club House Reef 36.53827 -121.9318 2024 2024-09-21    26.00        6
+25    Copper Roof House 36.54662 -121.9312 2024 2024-08-31    41.00        1
+26    Copper Roof House 36.54662 -121.9312 2024 2024-08-31    37.00        2
+27    Copper Roof House 36.54662 -121.9312 2024 2024-08-31    36.00        3
+28    Copper Roof House 36.54662 -121.9312 2024 2024-08-31    24.50        4
+29    Copper Roof House 36.54662 -121.9312 2024 2024-08-31    23.50        5
+30    Copper Roof House 36.54662 -121.9312 2024 2024-08-31    25.00        6
+31        Cypress Point 36.58458 -121.9759 2024 2024-10-20    50.50        1
+32        Cypress Point 36.58458 -121.9759 2024 2024-10-20    52.00        2
+33        Cypress Point 36.58458 -121.9759 2024 2024-10-20    50.50        3
+34        Cypress Point 36.58458 -121.9759 2024 2024-10-20    38.00        4
+35        Cypress Point 36.58458 -121.9759 2024 2024-10-20    43.00        5
+36        Cypress Point 36.58458 -121.9759 2024 2024-10-20    35.50        6
+37                Dolan 36.10385 -121.6281 2024 2024-09-04    45.50        1
+38                Dolan 36.10385 -121.6281 2024 2024-09-04    47.50        2
+39                Dolan 36.10385 -121.6281 2024 2024-09-04    46.50        3
+40                Dolan 36.10385 -121.6281 2024 2024-09-04    39.50        4
+41                Dolan 36.10385 -121.6281 2024 2024-09-04    34.00        5
+42                Dolan 36.10385 -121.6281 2024 2024-09-04    31.50        6
+43              Fullers 36.20811 -121.7522 2024 2024-07-05    39.50        1
+44              Fullers 36.20811 -121.7522 2024 2024-07-05    43.00        2
+45              Fullers 36.20811 -121.7522 2024 2024-07-05    43.00        3
+46              Fullers 36.20811 -121.7522 2024 2024-07-05    31.50        4
+47              Fullers 36.20811 -121.7522 2024 2024-07-05    33.00        5
+48              Fullers 36.20811 -121.7522 2024 2024-07-05    31.00        6
+49                Lopez 36.03056 -121.5808 2024 2024-09-04    55.00        1
+50                Lopez 36.03056 -121.5808 2024 2024-09-04    54.00        2
+51                Lopez 36.03056 -121.5808 2024 2024-09-04    52.50        3
+52                Lopez 36.03056 -121.5808 2024 2024-09-04    35.50        4
+53                Lopez 36.03056 -121.5808 2024 2024-09-04    33.50        5
+54                Lopez 36.03056 -121.5808 2024 2024-09-04    34.50        6
+55        Malpaso Creek 36.47998 -121.9400 2024 2024-08-24    42.50        1
+56        Malpaso Creek 36.47998 -121.9400 2024 2024-08-24    36.00        2
+57        Malpaso Creek 36.47998 -121.9400 2024 2024-08-24    33.00        3
+58        Malpaso Creek 36.47998 -121.9400 2024 2024-08-24    28.00        4
+59        Malpaso Creek 36.47998 -121.9400 2024 2024-08-24    33.50        5
+60        Malpaso Creek 36.47998 -121.9400 2024 2024-08-24    35.50        6
+61          Middle Reef 36.52187 -121.9390 2024 2024-05-16    35.00        1
+62          Middle Reef 36.52187 -121.9390 2024 2024-05-16    37.00        2
+63          Middle Reef 36.52187 -121.9390 2024 2024-05-16    52.50        3
+64          Middle Reef 36.52187 -121.9390 2024 2024-05-16    32.50        4
+65          Middle Reef 36.52187 -121.9390 2024 2024-05-16    27.50        5
+66          Middle Reef 36.52187 -121.9390 2024 2024-05-16    48.50        6
+67          Middle Reef 36.52187 -121.9390 2024 2024-09-27    39.00        1
+68          Middle Reef 36.52187 -121.9390 2024 2024-09-27    50.00        2
+69          Middle Reef 36.52187 -121.9390 2024 2024-09-27    42.50        3
+70          Middle Reef 36.52187 -121.9390 2024 2024-09-27    29.50        4
+71          Middle Reef 36.52187 -121.9390 2024 2024-09-27    39.50        5
+72          Middle Reef 36.52187 -121.9390 2024 2024-09-27    35.00        6
+73      North Monastery 36.52681 -121.9265 2024 2024-05-12    41.00        1
+74      North Monastery 36.52681 -121.9265 2024 2024-05-12    40.50        2
+75      North Monastery 36.52681 -121.9265 2024 2024-05-12    48.50        3
+76      North Monastery 36.52681 -121.9265 2024 2024-05-12    16.00        4
+77      North Monastery 36.52681 -121.9265 2024 2024-05-12    23.00        5
+78      North Monastery 36.52681 -121.9265 2024 2024-05-12    30.00        6
+79            Pescadero 36.56230 -121.9596 2024 2024-06-22    53.50        1
+80            Pescadero 36.56230 -121.9596 2024 2024-06-22    51.00        2
+81            Pescadero 36.56230 -121.9596 2024 2024-06-22    52.50        3
+82            Pescadero 36.56230 -121.9596 2024 2024-06-22    33.50        4
+83            Pescadero 36.56230 -121.9596 2024 2024-06-22    33.00        5
+84            Pescadero 36.56230 -121.9596 2024 2024-06-22    32.50        6
+85            Point Sur 36.28808 -121.8930 2024 2024-07-13    48.00        1
+86            Point Sur 36.28808 -121.8930 2024 2024-07-13    53.30        2
+87            Point Sur 36.28808 -121.8930 2024 2024-07-13    55.80        3
+88            Point Sur 36.28808 -121.8930 2024 2024-07-13    37.25        4
+89            Point Sur 36.28808 -121.8930 2024 2024-07-13    38.00        5
+90            Point Sur 36.28808 -121.8930 2024 2024-07-13    31.50        6
+91  Refugio State Beach 34.46106 -120.0669 2024 2024-11-09    20.50        1
+92  Refugio State Beach 34.46106 -120.0669 2024 2024-11-09    20.00        2
+93  Refugio State Beach 34.46106 -120.0669 2024 2024-11-09    21.00        3
+94  Refugio State Beach 34.46106 -120.0669 2024 2024-11-09    20.50        4
+95  Refugio State Beach 34.46106 -120.0669 2024 2024-11-09    20.50        5
+96  Refugio State Beach 34.46106 -120.0669 2024 2024-11-09    17.50        6
+97      South Monastery 36.52530 -121.9319 2024 2024-08-04    50.50        1
+98      South Monastery 36.52530 -121.9319 2024 2024-08-04    49.50        2
+99      South Monastery 36.52530 -121.9319 2024 2024-08-04    54.00        3
+100     South Monastery 36.52530 -121.9319 2024 2024-08-04    33.00        4
+101     South Monastery 36.52530 -121.9319 2024 2024-08-04    37.00        5
+102     South Monastery 36.52530 -121.9319 2024 2024-08-04    36.00        6
+103         South Wreck 36.22642 -121.7891 2024 2024-07-14    43.00        1
+104         South Wreck 36.22642 -121.7891 2024 2024-07-14    44.50        2
+105         South Wreck 36.22642 -121.7891 2024 2024-07-14    43.50        3
+106         South Wreck 36.22642 -121.7891 2024 2024-07-14    42.50        4
+107         South Wreck 36.22642 -121.7891 2024 2024-07-14    42.00        5
+108         South Wreck 36.22642 -121.7891 2024 2024-07-14    43.00        6
+109 Stillwater Monterey 36.56020 -121.9459 2024 2024-06-22    53.00        1
+110 Stillwater Monterey 36.56020 -121.9459 2024 2024-06-22    53.00        2
+111 Stillwater Monterey 36.56020 -121.9459 2024 2024-06-22    51.50        3
+112 Stillwater Monterey 36.56020 -121.9459 2024 2024-06-22    31.00        4
+113 Stillwater Monterey 36.56020 -121.9459 2024 2024-06-22    28.00        5
+114 Stillwater Monterey 36.56020 -121.9459 2024 2024-06-22    27.50        6
+        Classcode Amount Size Distance     Density
+1   Purple Urchin     51   NA      7.0  3.64285714
+2   Purple Urchin    124   NA      5.0 12.40000000
+3   Purple Urchin    106   NA      5.0 10.60000000
+4   Purple Urchin    110   NA      6.0  9.16666667
+5   Purple Urchin    307   NA      5.0 30.70000000
+6   Purple Urchin     88   NA      8.0  5.50000000
+7   Purple Urchin      1   NA     30.0  0.01666667
+8   Purple Urchin     26   NA     30.0  0.43333333
+9   Purple Urchin     52   NA     12.2  2.13114754
+10  Purple Urchin      7   NA     30.0  0.11666667
+11  Purple Urchin    203   NA      5.0 20.30000000
+12  Purple Urchin     83   NA      5.0  8.30000000
+13  Purple Urchin     50   NA     15.2  1.64473684
+14  Purple Urchin    122   NA      5.0 12.20000000
+15  Purple Urchin    229   NA      5.0 22.90000000
+16  Purple Urchin    129   NA      5.0 12.90000000
+17  Purple Urchin     64   NA      5.0  6.40000000
+18  Purple Urchin     52   NA      7.0  3.71428571
+19  Purple Urchin     56   NA      6.0  4.66666667
+20  Purple Urchin     63   NA      7.0  4.50000000
+21  Purple Urchin    191   NA      5.0 19.10000000
+22  Purple Urchin    180   NA      5.0 18.00000000
+23  Purple Urchin     67   NA      7.5  4.46666667
+24  Purple Urchin     69   NA     30.0  1.15000000
+25  Purple Urchin     50   NA      7.8  3.20512821
+26  Purple Urchin    268   NA      5.0 26.80000000
+27  Purple Urchin     96   NA      5.0  9.60000000
+28  Purple Urchin     75   NA      5.0  7.50000000
+29  Purple Urchin    125   NA      5.0 12.50000000
+30  Purple Urchin     51   NA      6.3  4.04761905
+31  Purple Urchin     65   NA      6.0  5.41666667
+32  Purple Urchin     51   NA     10.0  2.55000000
+33  Purple Urchin     56   NA      5.0  5.60000000
+34  Purple Urchin     61   NA      5.0  6.10000000
+35  Purple Urchin     50   NA     11.0  2.27272727
+36  Purple Urchin     59   NA     15.0  1.96666667
+37  Purple Urchin     93   NA      6.0  7.75000000
+38  Purple Urchin     93   NA     30.0  1.55000000
+39  Purple Urchin     42   NA     30.0  0.70000000
+40  Purple Urchin     73   NA     20.8  1.75480769
+41  Purple Urchin     53   NA      7.0  3.78571429
+42  Purple Urchin     50   NA     16.6  1.50602410
+43  Purple Urchin     50   NA     10.0  2.50000000
+44  Purple Urchin      3   NA     30.0  0.05000000
+45  Purple Urchin    108   NA     30.0  1.80000000
+46  Purple Urchin    759   NA     30.0 12.65000000
+47  Purple Urchin    199   NA     30.0  3.31666667
+48  Purple Urchin     87   NA      5.0  8.70000000
+49  Purple Urchin     58   NA      7.1  4.08450704
+50  Purple Urchin     61   NA      5.0  6.10000000
+51  Purple Urchin     60   NA      6.0  5.00000000
+52  Purple Urchin     58   NA      6.3  4.60317460
+53  Purple Urchin     53   NA     30.0  0.88333333
+54  Purple Urchin    124   NA      5.5 11.27272727
+55  Purple Urchin     98   NA      5.0  9.80000000
+56  Purple Urchin     50   NA      9.0  2.77777778
+57  Purple Urchin     85   NA      5.0  8.50000000
+58  Purple Urchin     59   NA     16.0  1.84375000
+59  Purple Urchin     50   NA      7.0  3.57142857
+60  Purple Urchin    108   NA      5.0 10.80000000
+61  Purple Urchin    180   NA      5.0 18.00000000
+62  Purple Urchin     76   NA     10.0  3.80000000
+63  Purple Urchin     58   NA      5.0  5.80000000
+64  Purple Urchin    258   NA      5.0 25.80000000
+65  Purple Urchin     58   NA     23.5  1.23404255
+66  Purple Urchin     93   NA      5.0  9.30000000
+67  Purple Urchin    223   NA      5.0 22.30000000
+68  Purple Urchin    110   NA      7.0  7.85714286
+69  Purple Urchin     10   NA     30.0  0.16666667
+70  Purple Urchin     67   NA      5.0  6.70000000
+71  Purple Urchin    111   NA      5.0 11.10000000
+72  Purple Urchin     92   NA      5.0  9.20000000
+73  Purple Urchin     67   NA      5.0  6.70000000
+74  Purple Urchin     58   NA      6.0  4.83333333
+75  Purple Urchin     62   NA      6.0  5.16666667
+76  Purple Urchin     72   NA      8.5  4.23529412
+77  Purple Urchin     62   NA      5.0  6.20000000
+78  Purple Urchin     79   NA     10.0  3.95000000
+79  Purple Urchin     88   NA      5.1  8.62745098
+80  Purple Urchin     64   NA      5.0  6.40000000
+81  Purple Urchin     74   NA      5.0  7.40000000
+82  Purple Urchin     65   NA      5.0  6.50000000
+83  Purple Urchin    100   NA      5.0 10.00000000
+84  Purple Urchin    141   NA      7.0 10.07142857
+85  Purple Urchin     24   NA     30.0  0.40000000
+86  Purple Urchin     54   NA     11.1  2.43243243
+87  Purple Urchin     35   NA     30.0  0.58333333
+88  Purple Urchin     72   NA     23.0  1.56521739
+89  Purple Urchin     53   NA      5.0  5.30000000
+90  Purple Urchin     58   NA     10.0  2.90000000
+91  Purple Urchin    101   NA      5.0 10.10000000
+92  Purple Urchin     50   NA      5.0  5.00000000
+93  Purple Urchin     73   NA      5.2  7.01923077
+94  Purple Urchin     84   NA     24.2  1.73553719
+95  Purple Urchin     65   NA      5.0  6.50000000
+96  Purple Urchin    134   NA      5.0 13.40000000
+97  Purple Urchin     56   NA      5.5  5.09090909
+98  Purple Urchin    193   NA      5.0 19.30000000
+99  Purple Urchin     75   NA      5.0  7.50000000
+100 Purple Urchin    214   NA      5.1 20.98039216
+101 Purple Urchin    258   NA      5.0 25.80000000
+102 Purple Urchin    116   NA      5.0 11.60000000
+103 Purple Urchin     92   NA      5.0  9.20000000
+104 Purple Urchin     52   NA      6.2  4.19354839
+105 Purple Urchin    100   NA     12.0  4.16666667
+106 Purple Urchin     67   NA      6.1  5.49180328
+107 Purple Urchin    358   NA      5.0 35.80000000
+108 Purple Urchin     54   NA     20.0  1.35000000
+109 Purple Urchin     66   NA      5.2  6.34615385
+110 Purple Urchin     74   NA      5.0  7.40000000
+111 Purple Urchin     98   NA      9.8  5.00000000
+112 Purple Urchin    135   NA      5.1 13.23529412
+113 Purple Urchin    114   NA      5.0 11.40000000
+114 Purple Urchin     51   NA     10.0  2.55000000</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="boxplot" class="level2">
+<h2 class="anchored" data-anchor-id="boxplot">Boxplot</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>pbox <span class="ot">&lt;-</span> dense <span class="sc">%&gt;%</span> </span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Site, <span class="at">y =</span> Density)) <span class="sc">+</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>           <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">vjust =</span> <span class="dv">1</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>pbox</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ReefCheckInvertData_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="averages" class="level2">
+<h2 class="anchored" data-anchor-id="averages">Averages</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Total Average</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(dense<span class="sc">$</span>Density)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 7.653429</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sd</span>(dense<span class="sc">$</span>Density, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 6.88516</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(dense)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>           Site Latitude Longitude Year       Date Depth_ft Transect
+1 Andrew Molera 36.27845 -121.8809 2024 2024-07-15     42.5        1
+2 Andrew Molera 36.27845 -121.8809 2024 2024-07-15     41.5        2
+3 Andrew Molera 36.27845 -121.8809 2024 2024-07-15     45.5        3
+4 Andrew Molera 36.27845 -121.8809 2024 2024-07-15     37.0        4
+5 Andrew Molera 36.27845 -121.8809 2024 2024-07-15     36.0        5
+6 Andrew Molera 36.27845 -121.8809 2024 2024-07-15     36.5        6
+      Classcode Amount Size Distance   Density
+1 Purple Urchin     51   NA        7  3.642857
+2 Purple Urchin    124   NA        5 12.400000
+3 Purple Urchin    106   NA        5 10.600000
+4 Purple Urchin    110   NA        6  9.166667
+5 Purple Urchin    307   NA        5 30.700000
+6 Purple Urchin     88   NA        8  5.500000</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Averdense#Average per site</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate the average by group (e.g., average height by species)</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>avg <span class="ot">&lt;-</span> dense <span class="sc">%&gt;%</span> </span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Site) <span class="sc">%&gt;%</span> <span class="co">#groups it by site</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), <span class="fu">list</span>(<span class="at">mean =</span> mean, <span class="at">sd =</span> sd), <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">%&gt;%</span> </span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: There was 1 warning in `summarise()`.
+ℹ In argument: `across(where(is.numeric), list(mean = mean, sd = sd), na.rm =
+  TRUE)`.
+ℹ In group 1: `Site = "Andrew Molera"`.
+Caused by warning:
+! The `...` argument of `across()` is deprecated as of dplyr 1.1.0.
+Supply arguments directly to `.fns` through an anonymous function instead.
+
+  # Previously
+  across(a:b, mean, na.rm = TRUE)
+
+  # Now
+  across(a:b, \(x) mean(x, na.rm = TRUE))</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>avg <span class="co">#prints the new data frame </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 18 × 19
+   Site  Latitude_mean Latitude_sd Longitude_mean Longitude_sd Year_mean Year_sd
+   &lt;chr&gt;         &lt;dbl&gt;       &lt;dbl&gt;          &lt;dbl&gt;        &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;
+ 1 Andr…          36.3           0          -122.            0      2024       0
+ 2 Big …          36.1           0          -122.            0      2024       0
+ 3 Carm…          36.5           0          -122.            0      2024       0
+ 4 Club…          36.5           0          -122.            0      2024       0
+ 5 Copp…          36.5           0          -122.            0      2024       0
+ 6 Cypr…          36.6           0          -122.            0      2024       0
+ 7 Dolan          36.1           0          -122.            0      2024       0
+ 8 Full…          36.2           0          -122.            0      2024       0
+ 9 Lopez          36.0           0          -122.            0      2024       0
+10 Malp…          36.5           0          -122.            0      2024       0
+11 Midd…          36.5           0          -122.            0      2024       0
+12 Nort…          36.5           0          -122.            0      2024       0
+13 Pesc…          36.6           0          -122.            0      2024       0
+14 Poin…          36.3           0          -122.            0      2024       0
+15 Refu…          34.5           0          -120.            0      2024       0
+16 Sout…          36.5           0          -122.            0      2024       0
+17 Sout…          36.2           0          -122.            0      2024       0
+18 Stil…          36.6           0          -122.            0      2024       0
+# ℹ 12 more variables: Depth_ft_mean &lt;dbl&gt;, Depth_ft_sd &lt;dbl&gt;,
+#   Transect_mean &lt;dbl&gt;, Transect_sd &lt;dbl&gt;, Amount_mean &lt;dbl&gt;, Amount_sd &lt;dbl&gt;,
+#   Size_mean &lt;dbl&gt;, Size_sd &lt;dbl&gt;, Distance_mean &lt;dbl&gt;, Distance_sd &lt;dbl&gt;,
+#   Density_mean &lt;dbl&gt;, Density_sd &lt;dbl&gt;</code></pre>
+</div>
+</div>
+<section id="grouped-averages-and-box-plots" class="level3">
+<h3 class="anchored" data-anchor-id="grouped-averages-and-box-plots">Grouped averages and box plots</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>avgbox <span class="ot">&lt;-</span> avg <span class="sc">%&gt;%</span>   </span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Site, <span class="at">y =</span> Density_mean)) <span class="sc">+</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>           <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">vjust =</span> <span class="dv">1</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>avgbox</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ReefCheckInvertData_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="pisco-kelp-data" class="level1">
+<h1>PISCO Kelp Data</h1>
+<section id="read-in-the-data" class="level2">
+<h2 class="anchored" data-anchor-id="read-in-the-data">Read in the data</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>pisco <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"MLPA_swath_site_means.csv"</span>)</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(pisco)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  campus         method survey_year            site latitude longitude
+1    HSU SBTL_SWATH_HSU        2014 ABALONE_POINT_1 39.69150 -123.8141
+2    HSU SBTL_SWATH_HSU        2014 ABALONE_POINT_2 39.66502 -123.8043
+3    HSU SBTL_SWATH_HSU        2014        CASPAR_1 39.37403 -123.8268
+4    HSU SBTL_SWATH_HSU        2014        CASPAR_2 39.36445 -123.8239
+5    HSU SBTL_SWATH_HSU        2014        CASPAR_3 39.35937 -123.8281
+6    HSU SBTL_SWATH_HSU        2014   DOUBLE_CONE_1 39.79362 -123.8482
+              mpa_group site_status mlpa_region time_series_category n.swath.tx
+1          Ten Mile SMR   reference       NORTH                    2          6
+2          Ten Mile SMR   reference       NORTH                    2          6
+3    Point Cabrillo SMR   reference       NORTH                    1          6
+4    Point Cabrillo SMR   reference       NORTH                    1          6
+5    Point Cabrillo SMR   reference       NORTH                    2          6
+6 Double Cone Rock SMCA         mpa       NORTH                 NULL          6
+  den_ACALUT den_ACARHO den_ACTBRA den_ALAMAR den_ANEM den_ANTART den_ANTBAR
+1         NA         NA         NA  0.0000000        0         NA         NA
+2         NA         NA         NA  0.0000000        0         NA         NA
+3         NA         NA         NA  0.1666667        0         NA         NA
+4         NA         NA         NA  0.1666667        0         NA         NA
+5         NA         NA         NA  0.0000000        0         NA         NA
+6         NA         NA         NA  0.0000000        0         NA         NA
+  den_ANTELE den_ANTSOL den_ANTSPP den_ANTXAN den_APAPRI den_APLCAL den_APLVAC
+1         NA   4.666667          0   0.000000         NA          0         NA
+2         NA   2.833333          0   0.000000         NA          0         NA
+3         NA   0.500000          0   0.500000         NA          0         NA
+4         NA   0.000000          0   0.000000         NA          0         NA
+5         NA   6.000000          0   0.000000         NA          0         NA
+6         NA   0.000000          0   7.333333         NA          0         NA
+  den_APOCAL den_APOPAR den_APOSPP den_ARBSTE den_ASTARM den_ASTSER den_ASTSPP
+1  0.0000000          0         NA         NA         NA          0          0
+2  0.0000000          0         NA         NA         NA          0          0
+3  0.0000000          0         NA         NA         NA          0          0
+4  0.1666667          0         NA         NA         NA          0          0
+5  0.1666667          0         NA         NA         NA          0          0
+6  0.0000000          0         NA         NA         NA          0          0
+  den_BALNUB den_BAPMIM den_BERCAL den_CADLFLA den_CADLIM den_CALDLUT
+1   5.333333         NA         NA          NA         NA          NA
+2   2.666667         NA         NA          NA         NA          NA
+3   0.000000         NA         NA          NA         NA          NA
+4   0.500000         NA         NA          NA         NA          NA
+5   0.000000         NA         NA          NA         NA          NA
+6 182.166667         NA         NA          NA         NA          NA
+  den_CANSPP den_CENCOR den_CERFOL den_CERPTE den_COSCOS den_CRAARB den_CRAGIG
+1  0.0000000         NA  1.6666667         NA  0.0000000   13.00000  0.3333333
+2  0.1666667         NA  0.8333333         NA  0.0000000   12.83333  6.1666667
+3  0.0000000         NA  0.1666667         NA  0.0000000    0.00000  0.1666667
+4  0.0000000         NA  0.0000000         NA  0.1666667    0.00000  0.3333333
+5  0.0000000         NA  0.1666667         NA  0.0000000    0.00000  0.0000000
+6  0.5000000         NA 14.3333333         NA  0.0000000    0.00000  0.3333333
+  den_CRIALB den_CRYSIT den_CRYSTE den_CUCMIN den_CVENEGG den_DERIMB den_DESLIG
+1  7.1666667          0  1.3333333 10.3333333          NA  5.8333333         NA
+2  4.3333333          0  2.6666667  0.0000000          NA  3.6666667         NA
+3  1.1666667          0 12.3333333  0.1666667          NA  1.0000000         NA
+4  0.8333333          0  5.1666667 13.3333333          NA  0.6666667         NA
+5  5.0000000          0  1.6666667  8.8333333          NA  1.0000000         NA
+6  6.8333333          0  0.3333333  0.8333333          NA 18.0000000         NA
+  den_DIASAN den_DICSPP den_DIOASP den_DORALB den_DORMON den_EGRMEN
+1         NA         NA  0.6666667         NA         NA         NA
+2         NA         NA  0.1666667         NA         NA         NA
+3         NA         NA  1.0000000         NA         NA         NA
+4         NA         NA  2.3333333         NA         NA         NA
+5         NA         NA  0.0000000         NA         NA         NA
+6         NA         NA  0.0000000         NA         NA         NA
+  den_EISARBAD den_EISARBADSUB den_ENTDOF den_EPIPRO den_EUGRUB den_EVATRO
+1            0              NA         NA         NA          0          0
+2            0              NA         NA         NA          0          0
+3            0              NA         NA         NA          0          0
+4            0              NA         NA         NA          0          0
+5            0              NA         NA         NA          0          0
+6            0              NA         NA         NA          0          0
+  den_FELCAL den_FELMAC den_FELPOR den_FISBIM den_FLAIOD den_GORGAD den_HALCOR
+1         NA         NA         NA         NA         NA          0          0
+2         NA         NA         NA         NA         NA          0          0
+3         NA         NA         NA         NA         NA          0          0
+4         NA         NA         NA         NA         NA          0          0
+5         NA         NA         NA         NA         NA          0          0
+6         NA         NA         NA         NA         NA          0          0
+  den_HALCRA den_HALFUL den_HALKAM den_HALRUF den_HALSOR den_HALSPP den_HALWAL
+1          0          0  0.1666667  1.3333333         NA  3.3333333  0.0000000
+2          0          0  4.1666667  4.5000000         NA  0.0000000  0.0000000
+3          0          0  2.0000000 15.1666667         NA  7.3333333  1.0000000
+4          0          0  1.3333333 40.8333333         NA  0.3333333  0.1666667
+5          0          0  0.3333333  0.1666667         NA  2.3333333  0.0000000
+6          0          0  0.0000000  0.0000000         NA  1.3333333  0.0000000
+  den_HENLEV den_HENSPP den_HFRAEGG den_HOLZAC den_JORPAR den_KELKEL den_LAMFAR
+1   4.333333         NA          NA         NA         NA          0          0
+2   3.166667         NA          NA         NA         NA          0          0
+3   4.333333         NA          NA         NA         NA          0          0
+4   2.000000         NA          NA         NA         NA          0          0
+5   1.000000         NA          NA         NA         NA          0          0
+6  11.166667         NA          NA         NA         NA          0          0
+  den_LAMREC den_LAMSETAD den_LAMSETADSUB den_LAMSETJUV den_LAMSPP den_LAMSTUMP
+1         NA   18.6666667              NA            NA          0           NA
+2         NA    5.1666667              NA            NA          0           NA
+3         NA   14.0000000              NA            NA          0           NA
+4         NA    0.3333333              NA            NA          0           NA
+5         NA    0.0000000              NA            NA          0           NA
+6         NA  109.1666667              NA            NA          0           NA
+  den_LEPCHI den_LEPHEX den_LINCOL den_LOPMAN den_LOPSPP den_LOXGRA den_LOXSCY
+1          0          0         NA          0  0.1666667          0  0.0000000
+2          0          0         NA          0  0.0000000          0  0.8333333
+3          0          0         NA          0  0.0000000          0  0.0000000
+4          0          0         NA          0  0.0000000          0  0.0000000
+5          0          0         NA          0  0.0000000          0  0.1666667
+6          0          0         NA          0  0.0000000          0  4.1666667
+  den_LUIFOL den_LYTPIC den_MACPYRAD den_MACPYRJUV den_MACPYRREC den_MACSTIPES
+1          0          0            0            NA            NA             0
+2          0          0            0            NA            NA             0
+3          0          0            0            NA            NA             0
+4          0          0            0            NA            NA             0
+5          0          0            0            NA            NA             0
+6          0          0            0            NA            NA             0
+  den_MEDAEQ den_MEGCRE den_MEGSPP den_MEGUND den_MESFRAAD den_MESFRAREC
+1          0          0          0          0    39.833333            NA
+2          0          0          0          0    32.500000            NA
+3          0          0          0          0   122.833333            NA
+4          0          0          0          0   137.500000            NA
+5          0          0          0          0   426.500000            NA
+6          0          0          0          0     2.333333            NA
+  den_METSPP den_MURCAL den_MURFRU den_NAVINE den_NEOFIM den_NEOSPA den_NERLUE
+1    0.00000          0          0         NA          0          0   1.666667
+2    0.00000          0          0         NA          0          0   1.000000
+3    0.00000          0          0         NA          0          0   7.000000
+4    0.00000          0          0         NA          0          0   1.333333
+5    0.00000          0          0         NA          0          0   0.000000
+6   59.33333          0          0         NA          0          0   5.666667
+  den_NERLUEJUV den_NEVLEW den_NO_ORG den_NUCLAM den_OCTOPUS den_OPHESM
+1            NA          0          0        0.0   0.0000000         NA
+2            NA          0          0        0.0   0.0000000         NA
+3            NA          0          0        0.0   0.0000000         NA
+4            NA          0          0        0.0   0.0000000         NA
+5            NA          0          0        0.0   0.0000000         NA
+6            NA          0          0        1.5   0.1666667         NA
+  den_OPHPAN den_ORTKOE den_PACFIM den_PANDAN den_PANINT den_PATMIN den_PELMUL
+1         NA  0.5000000          0         NA          0   6.333333         NA
+2         NA  0.0000000          0         NA          0  11.833333         NA
+3         NA  0.3333333          0         NA          0  32.333333         NA
+4         NA  0.0000000          0         NA          0  26.500000         NA
+5         NA  0.1666667          0         NA          0  52.500000         NA
+6         NA  0.0000000          0         NA          0   1.833333         NA
+  den_PELNOB den_PELPOR den_PHYPAP den_PISBRE den_PISGIG den_PISOCH den_PISSPP
+1         NA         NA          0        0.0  0.6666667  0.1666667          0
+2         NA         NA          0        0.0  0.1666667  0.0000000          0
+3         NA         NA          0        0.0  0.0000000  0.1666667          0
+4         NA         NA          0        0.0  0.0000000  0.0000000          0
+5         NA         NA          0        0.0  0.1666667  0.0000000          0
+6         NA         NA          0        2.5  1.3333333 71.0000000          0
+  den_PLEGAR den_PLEGARJUV den_PODMAC den_POLATR den_POLTRI den_POMGIB
+1          0            NA         NA         NA         NA  0.0000000
+2          0            NA         NA         NA         NA  0.0000000
+3          0            NA         NA         NA         NA  0.0000000
+4          0            NA         NA         NA         NA  0.3333333
+5          0            NA         NA         NA         NA  0.0000000
+6          0            NA         NA         NA         NA  0.0000000
+  den_PORINF den_PSEMON den_PSOCHI den_PTECALAD den_PTECALADSUB den_PTECALJUV
+1          0         NA          0   14.5000000              NA            NA
+2          0         NA          0   19.6666667              NA            NA
+3          0         NA          0   12.8333333              NA            NA
+4          0         NA          0   70.1666667              NA            NA
+5          0         NA          0    0.0000000              NA            NA
+6          0         NA          0    0.3333333              NA            NA
+  den_PTESTE den_PTETES den_PUGFOL den_PUGPRO den_PUGRIC den_PUGSPP den_PYCHEL
+1         NA          0          0          0  0.0000000          0  0.5000000
+2         NA          0          0          0  0.0000000          0  0.0000000
+3         NA          0          0          0  0.1666667          0  0.0000000
+4         NA          0          0          0  0.1666667          0  0.0000000
+5         NA          0          0          0  0.0000000          0  0.1666667
+6         NA          0          0          0  0.0000000          0  0.3333333
+  den_SARAGA den_SARHOR den_SARMUT den_SARPAL den_SARSPP den_SCLHET den_SOLDAW
+1         NA         NA         NA         NA         NA         NA  0.0000000
+2         NA         NA         NA         NA         NA         NA  0.0000000
+3         NA         NA         NA         NA         NA         NA  0.0000000
+4         NA         NA         NA         NA         NA         NA  0.0000000
+5         NA         NA         NA         NA         NA         NA  1.0000000
+6         NA         NA         NA         NA         NA         NA  0.1666667
+  den_SOLSPP den_SOLSTI den_STEDIOAD den_STEOSMAD den_STRDRO den_STRPURAD
+1          0  0.3333333           NA     5.833333          0     34.00000
+2          0  0.0000000           NA     0.000000          0     23.00000
+3          0  0.0000000           NA     0.500000          0     56.83333
+4          0  0.0000000           NA     2.500000          0    191.83333
+5          0  0.0000000           NA     0.000000          0     45.00000
+6          0  0.0000000           NA     0.000000          0     32.83333
+  den_STRPURREC den_STYCAL den_STYFOR den_STYMON den_TALNUT den_TEGREG
+1            NA         NA          0 58.6666667         NA         NA
+2            NA         NA          0 15.3333333         NA         NA
+3            NA         NA          0  6.3333333         NA         NA
+4            NA         NA          0  0.6666667         NA         NA
+5            NA         NA          0  0.0000000         NA         NA
+6            NA         NA          0 11.0000000         NA         NA
+  den_TELSPB den_TEST den_TETCAL den_TRICAT den_TRIHEL den_TYLFUN den_UNDPIN
+1         NA       NA   2.166667         NA         NA         NA          0
+2         NA       NA   4.166667         NA         NA         NA          0
+3         NA       NA   3.166667         NA         NA         NA          0
+4         NA       NA   5.166667         NA         NA         NA          0
+5         NA       NA   4.833333         NA         NA         NA          0
+6         NA       NA   0.000000         NA         NA         NA          0
+  den_UNIDSP den_URTCOL den_URTCOLMCP den_URTCOR den_URTCRA den_URTMCP
+1  0.1666667          0            NA          0  2.5000000         NA
+2  0.0000000          0            NA          0  0.5000000         NA
+3  0.0000000          0            NA          0  0.3333333         NA
+4  0.0000000          0            NA          0  0.1666667         NA
+5  0.0000000          0            NA          0  0.3333333         NA
+6  0.0000000          0            NA          0  1.1666667         NA
+  den_URTPIS den_URTSPP
+1  0.5000000  1.0000000
+2  1.8333333  0.1666667
+3  1.0000000  0.0000000
+4  1.8333333  0.5000000
+5  0.6666667  0.0000000
+6  0.0000000  0.0000000</code></pre>
+</div>
+</div>
+</section>
+<section id="tidy-data-1" class="level2">
+<h2 class="anchored" data-anchor-id="tidy-data-1">Tidy data</h2>
+<p>Filter data for 2024 data. This is the most recent data availble</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>piscofilt <span class="ot">&lt;-</span> pisco <span class="sc">%&gt;%</span> </span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(survey_year <span class="sc">==</span> <span class="dv">2024</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">between</span>(latitude,<span class="fl">36.36847</span>,<span class="dv">40</span>)) </span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(piscofilt)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  campus         method survey_year            site latitude longitude
+1    HSU SBTL_SWATH_HSU        2024 ABALONE_POINT_1 39.69150 -123.8141
+2    HSU SBTL_SWATH_HSU        2024 ABALONE_POINT_2 39.66502 -123.8043
+3    HSU SBTL_SWATH_HSU        2024        ALBION_1 39.22853 -123.7749
+4    HSU SBTL_SWATH_HSU        2024        CASPAR_2 39.36445 -123.8239
+5    HSU SBTL_SWATH_HSU        2024        CASPAR_3 39.35937 -123.8281
+6    HSU SBTL_SWATH_HSU        2024  GERSTLE_COVE_1 38.56576 -123.3302
+           mpa_group site_status mlpa_region time_series_category n.swath.tx
+1       Ten Mile SMR   reference       NORTH                    2          6
+2       Ten Mile SMR   reference       NORTH                    2          6
+3     Van Damme SMCA   reference       NORTH                 NULL          4
+4 Point Cabrillo SMR   reference       NORTH                    1          6
+5 Point Cabrillo SMR   reference       NORTH                    2          6
+6   Gerstle Cove SMR         mpa       NORTH                 NULL          4
+  den_ACALUT den_ACARHO den_ACTBRA den_ALAMAR den_ANEM den_ANTART den_ANTBAR
+1         NA         NA         NA       0.00        0  0.0000000         NA
+2         NA         NA         NA       0.00        0  0.1666667         NA
+3         NA         NA         NA       1.75        0  0.0000000         NA
+4         NA         NA         NA       0.00        0  0.0000000         NA
+5         NA         NA         NA       0.00        0  0.0000000         NA
+6         NA         NA         NA       0.00        0  0.0000000         NA
+  den_ANTELE den_ANTSOL den_ANTSPP den_ANTXAN den_APAPRI den_APLCAL den_APLVAC
+1         NA        1.0          0  2.8333333         NA          0         NA
+2         NA        0.0          0  0.3333333         NA          0         NA
+3         NA        0.0          0  0.0000000         NA          0         NA
+4         NA        0.0          0  0.1666667         NA          0         NA
+5         NA        0.0          0  1.3333333         NA          0         NA
+6         NA        0.5          0  7.7500000         NA          0         NA
+  den_APOCAL den_APOPAR den_APOSPP den_ARBSTE den_ASTARM den_ASTSER den_ASTSPP
+1   0.500000          0         NA         NA         NA          0          0
+2   0.000000          0         NA         NA         NA          0          0
+3   0.250000          0         NA         NA         NA          0          0
+4   1.166667          0         NA         NA         NA          0          0
+5   1.000000          0         NA         NA         NA          0          0
+6   6.250000          0         NA         NA         NA          0          0
+  den_BALNUB den_BAPMIM den_BERCAL den_CADLFLA den_CADLIM den_CALDLUT
+1 80.6666667         NA         NA          NA         NA          NA
+2 61.1666667         NA         NA          NA         NA          NA
+3  0.0000000         NA         NA          NA         NA          NA
+4  1.5000000         NA         NA          NA         NA          NA
+5  0.1666667         NA         NA          NA         NA          NA
+6  0.0000000         NA         NA          NA         NA          NA
+  den_CANSPP den_CENCOR den_CERFOL den_CERPTE den_COSCOS den_CRAARB den_CRAGIG
+1  0.6666667         NA   5.666667         NA          0  0.1666667   1.833333
+2  0.1666667         NA   2.333333         NA          0  0.3333333   4.000000
+3  0.0000000         NA   0.000000         NA          0  0.0000000   0.000000
+4  0.0000000         NA   2.500000         NA          0  0.0000000   2.000000
+5  0.0000000         NA   1.333333         NA          0  0.0000000   4.666667
+6  0.0000000         NA   0.250000         NA          0  0.0000000   0.250000
+  den_CRIALB den_CRYSIT den_CRYSTE den_CUCMIN den_CVENEGG den_DERIMB den_DESLIG
+1   6.500000          0  0.6666667 15.0000000          NA   9.166667         NA
+2   2.333333          0  0.0000000 34.5000000          NA   4.833333         NA
+3   0.000000          0  1.2500000 12.0000000          NA   1.000000         NA
+4   2.000000          0  0.3333333 74.6666667          NA   3.000000         NA
+5   5.000000          0  0.1666667  0.1666667          NA   4.500000         NA
+6   3.500000          0  0.0000000  0.5000000          NA   1.000000         NA
+  den_DIASAN den_DICSPP den_DIOASP den_DORALB den_DORMON den_EGRMEN
+1         NA         NA  2.3333333         NA         NA         NA
+2         NA         NA  0.0000000         NA         NA         NA
+3         NA         NA  0.0000000         NA         NA         NA
+4         NA         NA  0.1666667         NA         NA         NA
+5         NA         NA  0.0000000         NA         NA         NA
+6         NA         NA  2.7500000         NA         NA         NA
+  den_EISARBAD den_EISARBADSUB den_ENTDOF den_EPIPRO den_EUGRUB den_EVATRO
+1            0              NA          0         NA          0          0
+2            0              NA          0         NA          0          0
+3            0              NA          0         NA          0          0
+4            0              NA          0         NA          0          0
+5            0              NA          0         NA          0          0
+6            0              NA          0         NA          0          0
+  den_FELCAL den_FELMAC den_FELPOR den_FISBIM den_FLAIOD den_GORGAD den_HALCOR
+1         NA         NA         NA          0         NA          0          0
+2         NA         NA         NA          0         NA          0          0
+3         NA         NA         NA          0         NA          0          0
+4         NA         NA         NA          0         NA          0          0
+5         NA         NA         NA          0         NA          0          0
+6         NA         NA         NA          0         NA          0          0
+  den_HALCRA den_HALFUL den_HALKAM den_HALRUF den_HALSOR den_HALSPP den_HALWAL
+1          0          0  1.8333333  5.8333333         NA          0          0
+2          0          0  0.3333333  0.1666667         NA          0          0
+3          0          0  0.2500000 13.7500000         NA          0          0
+4          0          0  0.3333333  0.0000000         NA          0          0
+5          0          0  0.3333333  0.0000000         NA          0          0
+6          0          0  0.5000000  0.0000000         NA          0          0
+  den_HENLEV den_HENSPP den_HFRAEGG den_HOLZAC den_JORPAR den_KELKEL den_LAMFAR
+1  1.0000000         NA          NA         NA         NA          0          0
+2  1.6666667         NA          NA         NA         NA          0          0
+3  0.2500000         NA          NA         NA         NA          0          0
+4  0.8333333         NA          NA         NA         NA          0          0
+5  0.6666667         NA          NA         NA         NA          0          0
+6  0.0000000         NA          NA         NA         NA          0          0
+  den_LAMREC den_LAMSETAD den_LAMSETADSUB den_LAMSETJUV den_LAMSPP den_LAMSTUMP
+1        0.0     35.83333              NA          0.00          0           NA
+2        0.0      0.00000              NA          0.00          0           NA
+3        0.5     18.25000              NA          7.25          0           NA
+4        0.0      0.00000              NA          0.00          0           NA
+5        0.0      0.00000              NA          0.00          0           NA
+6        0.0      0.00000              NA          0.00          0           NA
+  den_LEPCHI den_LEPHEX den_LINCOL den_LOPMAN den_LOPSPP den_LOXGRA den_LOXSCY
+1          0  0.1666667         NA          0          0          0  0.1666667
+2          0  0.0000000         NA          0          0          0  3.3333333
+3          0  0.2500000         NA          0          0          0  0.0000000
+4          0  0.3333333         NA          0          0          0  0.1666667
+5          0  0.0000000         NA          0          0          0  0.0000000
+6          0  0.0000000         NA          0          0          0  0.0000000
+  den_LUIFOL den_LYTPIC den_MACPYRAD den_MACPYRJUV den_MACPYRREC den_MACSTIPES
+1          0          0            0             0             0             0
+2          0          0            0             0             0             0
+3          0          0            0             0             0             0
+4          0          0            0             0             0             0
+5          0          0            0             0             0             0
+6          0          0            0             0             0             0
+  den_MEDAEQ den_MEGCRE den_MEGSPP den_MEGUND den_MESFRAAD den_MESFRAREC
+1          0          0          0          0     65.66667            NA
+2          0          0          0          0     33.83333            NA
+3          0          0          0          0     29.50000            NA
+4          0          0          0          0    144.33333            NA
+5          0          0          0          0    144.50000            NA
+6          0          0          0          0     33.25000            NA
+  den_METSPP den_MURCAL den_MURFRU den_NAVINE den_NEOFIM den_NEOSPA den_NERLUE
+1          0          0          0         NA          0          0       0.00
+2          0          0          0         NA          0          0       0.00
+3          0          0          0         NA          0          0       6.25
+4          0          0          0         NA          0          0       0.00
+5          0          0          0         NA          0          0       0.00
+6          0          0          0         NA          0          0       0.00
+  den_NERLUEJUV den_NEVLEW den_NO_ORG den_NUCLAM den_OCTOPUS den_OPHESM
+1             0          0          0  1.0000000           0         NA
+2             0          0          0  0.0000000           0         NA
+3             7          0          0  0.0000000           0         NA
+4             0          0          0  0.0000000           0         NA
+5             0          0          0  0.1666667           0         NA
+6             0          0          0  0.0000000           0         NA
+  den_OPHPAN den_ORTKOE den_PACFIM den_PANDAN den_PANINT den_PATMIN den_PELMUL
+1         NA        0.5        0.5         NA          0   9.833333         NA
+2         NA        0.0        0.0         NA          0  42.166667         NA
+3         NA        0.0        0.0         NA          0  17.750000         NA
+4         NA        0.0        0.0         NA          0  31.166667         NA
+5         NA        0.0        0.0         NA          0  40.000000         NA
+6         NA        0.0        0.0         NA          0  55.000000         NA
+  den_PELNOB den_PELPOR den_PHYPAP den_PISBRE den_PISGIG den_PISOCH den_PISSPP
+1         NA         NA          0          0  0.1666667 31.0000000          0
+2         NA         NA          0          0  0.8333333  3.8333333          0
+3         NA         NA          0          0  0.0000000  1.7500000          0
+4         NA         NA          0          0  0.0000000  0.1666667          0
+5         NA         NA          0          0  0.0000000  0.0000000          0
+6         NA         NA          0          0  0.0000000  4.5000000          0
+  den_PLEGAR den_PLEGARJUV den_PODMAC den_POLATR den_POLTRI den_POMGIB
+1          0             0         NA         NA         NA        0.0
+2          0             0         NA         NA         NA        0.0
+3          0             0         NA         NA         NA        0.0
+4          0             0         NA         NA         NA        0.0
+5          0             0         NA         NA         NA        0.0
+6          0             0         NA         NA         NA        0.5
+  den_PORINF den_PSEMON den_PSOCHI den_PTECALAD den_PTECALADSUB den_PTECALJUV
+1          0         NA    0.00000          8.5              NA             0
+2          0         NA    0.00000          0.0              NA             0
+3          0         NA    0.00000          0.5              NA             0
+4          0         NA   19.83333          0.0              NA             0
+5          0         NA    0.00000          0.0              NA             0
+6          0         NA    0.00000          0.0              NA             0
+  den_PTESTE den_PTETES den_PUGFOL den_PUGPRO den_PUGRIC den_PUGSPP den_PYCHEL
+1         NA          0          0          0          0          0          0
+2         NA          0          0          0          0          0          0
+3         NA          0          0          0          0          0          0
+4         NA          0          0          0          0          0          0
+5         NA          0          0          0          0          0          0
+6         NA          0          0          0          0          0          0
+  den_SARAGA den_SARHOR den_SARMUT den_SARPAL den_SARSPP den_SCLHET den_SOLDAW
+1         NA         NA         NA         NA         NA         NA          0
+2         NA         NA         NA         NA         NA         NA          0
+3         NA         NA         NA         NA         NA         NA          0
+4         NA         NA         NA         NA         NA         NA          0
+5         NA         NA         NA         NA         NA         NA          0
+6         NA         NA         NA         NA         NA         NA          0
+  den_SOLSPP den_SOLSTI den_STEDIOAD den_STEOSMAD den_STRDRO den_STRPURAD
+1          0          0           NA    0.1666667          0     446.1667
+2          0          0           NA    0.0000000          0     360.8333
+3          0          0           NA    0.0000000          0      77.7500
+4          0          0           NA    0.0000000          0    2524.0000
+5          0          0           NA    0.0000000          0    2577.5000
+6          0          0           NA    0.0000000          0    4243.7500
+  den_STRPURREC den_STYCAL den_STYFOR den_STYMON den_TALNUT den_TEGREG
+1            NA         NA          0  0.3333333         NA         NA
+2            NA         NA          0  0.0000000         NA         NA
+3            NA         NA          0  0.0000000         NA         NA
+4            NA         NA          0  0.0000000         NA         NA
+5            NA         NA          0  0.0000000         NA         NA
+6            NA         NA          0  0.0000000         NA         NA
+  den_TELSPB den_TEST den_TETCAL den_TRICAT den_TRIHEL den_TYLFUN den_UNDPIN
+1         NA       NA  0.5000000         NA         NA         NA          0
+2         NA       NA  0.8333333         NA         NA         NA          0
+3         NA       NA  0.5000000         NA         NA         NA          0
+4         NA       NA  0.0000000         NA         NA         NA          0
+5         NA       NA  0.5000000         NA         NA         NA          0
+6         NA       NA  0.0000000         NA         NA         NA          0
+  den_UNIDSP den_URTCOL den_URTCOLMCP den_URTCOR den_URTCRA den_URTMCP
+1          0       0.00            NA  2.0000000  0.8333333         NA
+2          0       0.00            NA  0.8333333  1.5000000         NA
+3          0       0.00            NA  0.2500000  0.0000000         NA
+4          0       0.00            NA  0.5000000  0.0000000         NA
+5          0       0.00            NA  0.0000000  0.0000000         NA
+6          0       0.25            NA  0.2500000  0.2500000         NA
+  den_URTPIS den_URTSPP
+1   1.000000          0
+2   1.666667          0
+3   0.000000          0
+4   1.000000          0
+5   1.166667          0
+6   3.500000          0</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="final-answer" class="level1">
+<h1>Final Answer</h1>
+<p>Since we are planning on comparing across barrens and kelp forests it’s best to average between al of the sites. On average there were 7.65 urchins per meter squared. The 300 gallon tanks have a surface area ~2m<sup>2</sup>, so it’ would be a good aim for about 16 urchins per experimental tank.</p>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
