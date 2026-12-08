@@ -43,7 +43,7 @@ head(totals)
 
 ## Visualizations
 
-#### Linear Regression
+#### Linear Regression.   
 
 ```{r}
 
